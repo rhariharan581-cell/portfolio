@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HARI HARAN R // Full-Stack Developer & Founder of LEXORA STUDIOS</title>
+  <meta name="description" content="Anime-inspired 3D personal portfolio of Hari Haran R — Full-Stack Developer, AI Builder, and Founder of LEXORA STUDIOS." />
+
+  <!-- Google Fonts: Outfit, Space Grotesk, JetBrains Mono & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@500;700;900&family=Outfit:wght@300;400;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js r128 CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            jp: ['Noto Sans JP', 'sans-serif'],
+          },
+          colors: {
+            void: '#070614',
+            abyss: '#0d0b24',
+            violetNeon: '#7c3aed',
+            magentaNeon: '#ec4899',
+            cyanNeon: '#06b6d4',
+            goldSunset: '#f59e0b',
+          },
+          animation: {
+            'gradient-x': 'gradientX 8s ease infinite',
+            'float-slow': 'floatSlow 6s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+            'spin-slow': 'spin 18s linear infinite',
+          },
+          keyframes: {
+            gradientX: {
+              '0%, 100%': { 'background-size': '200% 200%', 'background-position': 'left center' },
+              '50%': { 'background-size': '200% 200%', 'background-position': 'right center' },
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: 0.75, transform: 'scale(1)' },
+              '50%': { opacity: 1, transform: 'scale(1.04)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-void: #070614;
+      --violet: #7c3aed;
+      --magenta: #ec4899;
+      --cyan: #06b6d4;
+      --gold: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: #f8fafc;
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    /* Custom Scrollbar with Anime Gradient */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070614;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #7c3aed, #ec4899, #06b6d4);
+      border-radius: 9999px;
+    }
+
+    /* Fullscreen Interactive 3D Canvas */
+    #anime-canvas-container {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    #anime-canvas-container canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Ambient Multi-Stop Anime Aurora Orbs */
+    .aurora-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(124, 58, 237, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(236, 72, 153, 0.20) 0%, transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(6, 182, 212, 0.18) 0%, transparent 50%),
+        radial-gradient(circle at 80% 85%, rgba(245, 158, 11, 0.12) 0%, transparent 40%);
+    }
+
+    /* Manga Halftone Dot Overlay */
+    .manga-halftone {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    /* Glassmorphic Anime Card with Animated Multi-Stop Border */
+    .anime-glass {
+      background: linear-gradient(145deg, rgba(19, 16, 48, 0.72), rgba(10, 9, 28, 0.85));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .gradient-border-wrap {
+      position: relative;
+      border-radius: 1.5rem;
+      padding: 1.5px;
+      background: linear-gradient(135deg, #7c3aed, #ec4899, #06b6d4, #f59e0b, #7c3aed);
+      background-size: 300% 300%;
+      animation: gradientFlow 7s ease infinite;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Lush Multi-Stop Gradient Typography */
+    .text-anime-gradient {
+      background: linear-gradient(95deg, #ffffff 0%, #c4b5fd 22%, #f472b6 50%, #22d3ee 78%, #fbbf24 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 6s linear infinite;
+    }
+
+    .text-sunset-gradient {
+      background: linear-gradient(90deg, #ec4899 0%, #f59e0b 50%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* 3D Interactive Tilt Card & Holographic Sheen */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .tilt-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(236, 72, 153, 0.08) 30%,
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .tilt-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Manga HUD Corner Brackets */
+    .hud-corners {
+      position: relative;
+    }
+    .hud-corners::before,
+    .hud-corners::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: #22d3ee;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+    .hud-corners::before {
+      top: 10px;
+      left: 10px;
+      border-top: 2px solid #ec4899;
+      border-left: 2px solid #ec4899;
+    }
+    .hud-corners::after {
+      bottom: 10px;
+      right: 10px;
+      border-bottom: 2px solid #06b6d4;
+      border-right: 2px solid #06b6d4;
+    }
+
+    /* Animated XP Progress Bars */
+    .xp-bar-fill {
+      background: linear-gradient(90deg, #7c3aed 0%, #ec4899 45%, #06b6d4 85%, #f59e0b 100%);
+      box-shadow: 0 0 14px rgba(236, 72, 153, 0.6);
+      transition: width 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Reveal Animation on Scroll */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Glowing Button */
+    .btn-cyber {
+      background: linear-gradient(135deg, #7c3aed 0%, #ec4899 55%, #f59e0b 100%);
+      background-size: 200% 200%;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 28px rgba(236, 72, 153, 0.4);
+    }
+    .btn-cyber:hover {
+      background-position: right center;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 35px rgba(6, 182, 212, 0.55);
+    }
+
+    /* Vertical Japanese Side Watermark */
+    .jp-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-500 selection:text-white">
+
+  <!-- Ambient Aurora Color Gradation Layer -->
+  <div class="aurora-backdrop"></div>
+  <div class="fixed inset-0 manga-halftone opacity-40 pointer-events-none z-0"></div>
+
+  <!-- Interactive Three.js 3D World -->
+  <div id="anime-canvas-container" aria-hidden="true"></div>
+
+  <!-- Decorative Vertical Japanese HUD Watermarks -->
+  <div class="hidden xl:flex fixed left-5 top-1/2 -translate-y-1/2 z-20 flex-col items-center gap-4 pointer-events-none opacity-60">
+    <span class="w-[1px] h-16 bg-gradient-to-b from-transparent via-pink-500 to-cyan-400"></span>
+    <span class="jp-vertical font-jp text-xs tracking-[0.35em] text-cyan-300 font-bold">ハリ・ハラン // 開発者</span>
+    <span class="w-[1px] h-16 bg-gradient-to-t from-transparent via-violet-500 to-cyan-400"></span>
+  </div>
+
+  <div class="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-20 flex-col items-center gap-4 pointer-events-none opacity-60">
+    <span class="w-[1px] h-16 bg-gradient-to-b from-transparent via-amber-400 to-pink-500"></span>
+    <span class="jp-vertical font-jp text-xs tracking-[0.35em] text-pink-300 font-bold">レキソラ・スタジオ</span>
+    <span class="w-[1px] h-16 bg-gradient-to-t from-transparent via-cyan-400 to-pink-500"></span>
+  </div>
+
+  <!-- Floating Glassmorphic Navigation Bar -->
+  <header class="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6">
+    <nav class="max-w-6xl mx-auto anime-glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between border border-white/15 shadow-2xl">
+      <!-- Brand Emblem -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 via-pink-500 to-cyan-400 p-[2px] shadow-lg shadow-pink-500/30 group-hover:rotate-6 transition-transform">
+          <div class="w-full h-full bg-[#070614] rounded-[10px] flex items-center justify-center">
+            <!-- Custom Anime Cyber Torii / Crest SVG -->
+            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="crestGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ec4899" />
+                  <stop offset="50%" stop-color="#06b6d4" />
+                  <stop offset="100%" stop-color="#f59e0b" />
+                </linearGradient>
+              </defs>
+              <path d="M4 7C10 9.5 22 9.5 28 7L26.5 10.5C21 12 11 12 5.5 10.5L4 7Z" fill="url(#crestGrad)" />
+              <rect x="7" y="14" width="18" height="2.5" rx="1" fill="#22d3ee" />
+              <rect x="9.5" y="10.5" width="2.8" height="16.5" rx="1" fill="url(#crestGrad)" />
+              <rect x="19.7" y="10.5" width="2.8" height="16.5" rx="1" fill="url(#crestGrad)" />
+              <circle cx="16" cy="21" r="2.2" fill="#f59e0b" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <span class="font-display font-extrabold tracking-wider text-sm sm:text-base text-white">
+            HARI <span class="text-pink-400">//</span> <span class="text-cyan-300">LEXORA</span>
+          </span>
+          <span class="block text-[10px] font-mono text-slate-400 tracking-widest uppercase">SYS.VER 2026.9</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-200">
+        <a href="#about" class="hover:text-cyan-300 transition-colors flex items-center gap-1.5">
+          <span class="text-pink-400 font-mono text-xs">01.</span> Status
+        </a>
+        <a href="#quests" class="hover:text-pink-400 transition-colors flex items-center gap-1.5">
+          <span class="text-cyan-400 font-mono text-xs">02.</span> Quests
+        </a>
+        <a href="#arsenal" class="hover:text-amber-300 transition-colors flex items-center gap-1.5">
+          <span class="text-violet-400 font-mono text-xs">03.</span> Arsenal
+        </a>
+        <a href="#summon" class="hover:text-cyan-300 transition-colors flex items-center gap-1.5">
+          <span class="text-amber-400 font-mono text-xs">04.</span> Summon
+        </a>
+      </div>
+
+      <!-- Interactive 3D Aura & Mobile Menu Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="auraToggleBtn"
+          type="button"
+          title="Cycle 3D Anime Energy Mode"
+          class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-xs font-mono font-semibold text-cyan-300 flex items-center gap-2 transition-all active:scale-95"
+        >
+          <span id="auraDot" class="w-2.5 h-2.5 rounded-full bg-pink-500 shadow-[0_0_10px_#ec4899]"></span>
+          <span id="auraLabel" class="hidden sm:inline">SAKURA OVERDRIVE</span>
+          <span class="sm:hidden">3D FX</span>
+        </button>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle Navigation"
+          class="md:hidden p-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-white"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden max-w-6xl mx-auto mt-2 anime-glass rounded-2xl p-4 border border-white/15">
+      <div class="flex flex-col gap-3 text-sm font-semibold">
+        <a href="#about" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-white/10 text-cyan-300">01 // Character Status</a>
+        <a href="#quests" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-white/10 text-pink-300">02 // Featured Quests</a>
+        <a href="#arsenal" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-white/10 text-amber-300">03 // Tech Arsenal</a>
+        <a href="#summon" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-white/10 text-violet-300">04 // Summon Terminal</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="relative z-10">
+
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Hero Left Content -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Anime HUD Status Pill -->
+          <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-2 rounded-full anime-glass border border-pink-500/30 shadow-lg">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-400"></span>
+            </span>
+            <span class="font-jp text-xs font-bold text-pink-300 tracking-wider">ハリ・ハラン // 開発者</span>
+            <span class="text-white/30">|</span>
+            <span class="font-mono text-xs text-cyan-300 uppercase tracking-wider">Available for Creative Builds</span>
+          </div>
+
+          <!-- Hero Title -->
+          <div class="space-y-2">
+            <p class="font-mono text-sm sm:text-base text-amber-300 tracking-[0.2em] uppercase">
+              &lt;ARCHITECTING DIGITAL WORLDS /&gt;
+            </p>
+            <h1 class="font-display font-black text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.05]">
+              <span class="block text-white drop-shadow-[0_4px_24px_rgba(124,58,237,0.45)]">HARI HARAN R</span>
+              <span class="block text-2xl sm:text-3xl lg:text-4xl mt-2 font-extrabold text-anime-gradient">
+                Full-Stack Developer • AI Builder • Founder of LEXORA STUDIOS
+              </span>
+            </h1>
+          </div>
+
+          <!-- Dynamic Role Typewriter Pill -->
+          <div class="anime-glass rounded-2xl p-4 border-l-4 border-pink-500 max-w-2xl">
+            <div class="flex items-center gap-2 text-xs font-mono text-cyan-300 mb-1">
+              <span>▶ ACTIVE_CLASS:</span>
+              <span id="typewriterRole" class="text-amber-300 font-bold">Creative Web &amp; AI Systems Architect</span>
+              <span class="animate-pulse text-pink-400">▋</span>
+            </div>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              2nd-Year B.Tech Information Technology student at <span class="text-white font-semibold">Nandha College of Technology, Erode</span>. Crafting high-impact web platforms, civic GIS systems, and intelligent AI diagnostics through <span class="text-pink-400 font-semibold">LEXORA STUDIOS</span>.
+            </p>
+          </div>
+
+          <!-- Hero CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#quests" class="btn-cyber px-7 py-4 rounded-2xl font-bold text-white text-sm sm:text-base flex items-center gap-2.5">
+              <span>Explore Quests</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+
+            <a href="#summon" class="px-7 py-4 rounded-2xl anime-glass hover:bg-white/10 border border-cyan-400/40 font-bold text-cyan-200 text-sm sm:text-base flex items-center gap-2.5 transition-all hover:-translate-y-0.5">
+              <span>Summon Contact</span>
+              <span class="text-pink-400 font-jp text-xs">召喚</span>
+            </a>
+          </div>
+
+          <!-- Live HUD Stats Strip -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-4 max-w-xl">
+            <div class="anime-glass rounded-2xl p-3.5 border border-violet-500/30 text-center sm:text-left">
+              <div class="text-xs font-mono text-violet-300 uppercase">Education</div>
+              <div class="font-display font-extrabold text-base sm:text-lg text-white mt-0.5">B.Tech IT</div>
+              <div class="text-[11px] text-slate-400">2nd Year • NCT Erode</div>
+            </div>
+            <div class="anime-glass rounded-2xl p-3.5 border border-pink-500/30 text-center sm:text-left">
+              <div class="text-xs font-mono text-pink-300 uppercase">Studio</div>
+              <div class="font-display font-extrabold text-base sm:text-lg text-sunset-gradient mt-0.5">LEXORA®</div>
+              <div class="text-[11px] text-slate-400">Founder &amp; Lead Dev</div>
+            </div>
+            <div class="anime-glass rounded-2xl p-3.5 border border-cyan-500/30 text-center sm:text-left">
+              <div class="text-xs font-mono text-cyan-300 uppercase">Arena</div>
+              <div class="font-display font-extrabold text-base sm:text-lg text-cyan-300 mt-0.5">SIH 2026</div>
+              <div class="text-[11px] text-slate-400">Innovortex_VI Lead</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Interactive Hologram HUD Frame -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="gradient-border-wrap w-full max-w-md animate-float-slow">
+            <div class="anime-glass rounded-[22px] p-6 hud-corners">
+              <!-- Top HUD Header -->
+              <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-5">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-pink-500"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-cyan-400"></span>
+                </div>
+                <span class="font-mono text-xs text-cyan-300 tracking-widest">CORE_RESONANCE // 99.8%</span>
+              </div>
+
+              <!-- Custom Anime Cyber Samurai / Torii Reactor Emblem -->
+              <div class="relative h-56 rounded-2xl bg-gradient-to-b from-violet-950/60 via-fuchsia-950/40 to-cyan-950/60 border border-white/10 flex flex-col items-center justify-center overflow-hidden p-4">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(236,72,153,0.28),transparent_70%)]"></div>
+
+                <!-- Rotating Cyber Magic Circle SVG -->
+                <svg class="w-44 h-44 animate-spin-slow opacity-90" viewBox="0 0 200 200" fill="none">
+                  <circle cx="100" cy="100" r="90" stroke="url(#ringGrad1)" stroke-width="1.5" stroke-dasharray="8 6" />
+                  <circle cx="100" cy="100" r="72" stroke="#22d3ee" stroke-width="1" stroke-opacity="0.6" />
+                  <polygon points="100,18 171,141 29,141" stroke="#ec4899" stroke-width="1.5" fill="none" />
+                  <polygon points="100,182 171,59 29,59" stroke="#f59e0b" stroke-width="1.5" fill="none" />
+                  <defs>
+                    <linearGradient id="ringGrad1" x1="0" y1="0" x2="200" y2="200">
+                      <stop offset="0%" stop-color="#7c3aed" />
+                      <stop offset="50%" stop-color="#ec4899" />
+                      <stop offset="100%" stop-color="#06b6d4" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+
+                <!-- Center Cyber Emblem Overlay -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span class="font-jp text-2xl font-black text-white drop-shadow-[0_0_12px_rgba(236,72,153,0.9)]">創造力</span>
+                  <span class="font-mono text-[11px] tracking-[0.25em] text-cyan-300 mt-1">INTERACTIVE 3D CORE</span>
+                  <span class="mt-2 px-3 py-0.5 rounded-full bg-pink-500/20 border border-pink-400/40 text-[10px] font-mono text-pink-200">
+                    MOVE CURSOR TO TILT WORLD
+                  </span>
+                </div>
+              </div>
+
+              <!-- Live Telemetry Footer -->
+              <div class="mt-5 space-y-2.5 font-mono text-xs">
+                <div class="flex justify-between text-slate-300">
+                  <span>GUILD // STUDIO</span>
+                  <span class="text-amber-300 font-bold">LEXORA STUDIOS</span>
+                </div>
+                <div class="flex justify-between text-slate-300">
+                  <span>BASE_COORDINATES</span>
+                  <span class="text-cyan-300">Erode / Tamil Nadu, IN</span>
+                </div>
+                <div class="flex justify-between text-slate-300">
+                  <span>SPECIALIZATION</span>
+                  <span class="text-pink-400">Full-Stack + ML + Flutter</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT / ANIME RPG CHARACTER STATUS WINDOW -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 reveal-section">
+      <div class="max-w-6xl mx-auto">
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.25em] text-pink-400">01 // PLAYER PROFILE</span>
+            <h2 class="font-display font-black text-3xl sm:text-5xl text-white mt-1">
+              Character <span class="text-anime-gradient">Status Window</span>
+            </h2>
+          </div>
+          <span class="font-jp text-sm text-cyan-300/80 tracking-widest">ステータス // 能力値</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left Character Bio & Achievements -->
+          <div class="lg:col-span-6 anime-glass rounded-3xl p-6 sm:p-8 hud-corners space-y-6">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-violet-600 via-pink-500 to-amber-400 flex items-center justify-center font-display font-black text-2xl text-white shadow-lg shadow-pink-500/30">
+                HR
+              </div>
+              <div>
+                <div class="inline-block px-2.5 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/40 font-mono text-[11px] text-cyan-300 mb-1">
+                  RANK: S-TIER BUILDER
+                </div>
+                <h3 class="font-display font-extrabold text-2xl text-white">Hari Haran R</h3>
+                <p class="text-sm text-slate-300">B.Tech Information Technology • Nandha College of Technology, Erode</p>
+              </div>
+            </div>
+
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Driven by a passion for blending expressive visual design with resilient full-stack engineering, I founded <strong class="text-pink-400">LEXORA STUDIOS</strong> to deliver high-converting, modern websites for real-world businesses while engineering civic tech and AI solutions for national hackathons.
+            </p>
+
+            <!-- Milestones / Badges -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+              <div class="p-4 rounded-2xl bg-white/5 border border-violet-500/30">
+                <div class="font-mono text-xs text-violet-300">AGENCY FOUNDER</div>
+                <div class="font-bold text-white mt-1">LEXORA STUDIOS</div>
+                <p class="text-xs text-slate-400 mt-1">Architecting client web suites, e-commerce, and brand experiences.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/5 border border-pink-500/30">
+                <div class="font-mono text-xs text-pink-300">HACKATHON LEAD</div>
+                <div class="font-bold text-white mt-1">SIH 2026 • Innovortex_VI</div>
+                <p class="text-xs text-slate-400 mt-1">Leading team innovation for Smart India Hackathon 2026.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/5 border border-cyan-500/30">
+                <div class="font-mono text-xs text-cyan-300">COMPETITOR</div>
+                <div class="font-bold text-white mt-1">TN Skills 2026</div>
+                <p class="text-xs text-slate-400 mt-1">Competing in state-level rapid software &amp; web engineering challenges.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/5 border border-amber-500/30">
+                <div class="font-mono text-xs text-amber-300">SUMMIT SHOWCASE</div>
+                <div class="font-bold text-white mt-1">GENESIS NextGen 2026</div>
+                <p class="text-xs text-slate-400 mt-1">Showcased DIAGNOS AI plant pathology platform at startup summit.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Animated RPG Skill & XP Bars -->
+          <div class="lg:col-span-6 anime-glass rounded-3xl p-6 sm:p-8 hud-corners flex flex-col justify-between space-y-6">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <h3 class="font-display font-bold text-xl text-white flex items-center gap-2">
+                  <span class="text-pink-400">⚡</span> Combat &amp; Dev Attributes
+                </h3>
+                <span class="font-mono text-xs text-amber-300">LVL. 20 // IT_DEPT</span>
+              </div>
+
+              <div class="space-y-5" id="xpBarsContainer">
+                <!-- Stat 1 -->
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
+                    <span class="text-white">Full-Stack Web Craft (React, TS, HTML/CSS, JS)</span>
+                    <span class="font-mono text-cyan-300">95%</span>
+                  </div>
+                  <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden p-0.5">
+                    <div class="xp-bar-fill h-full rounded-full" data-width="95%" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <!-- Stat 2 -->
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
+                    <span class="text-white">AI / Machine Learning (Python, scikit-learn, Streamlit)</span>
+                    <span class="font-mono text-pink-300">90%</span>
+                  </div>
+                  <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden p-0.5">
+                    <div class="xp-bar-fill h-full rounded-full" data-width="90%" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <!-- Stat 3 -->
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
+                    <span class="text-white">Cross-Platform Mobile Apps (Flutter &amp; Android)</span>
+                    <span class="font-mono text-amber-300">88%</span>
+                  </div>
+                  <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden p-0.5">
+                    <div class="xp-bar-fill h-full rounded-full" data-width="88%" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <!-- Stat 4 -->
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
+                    <span class="text-white">Backend, Cloud &amp; Databases (Flask, Java, C++, MySQL, AWS)</span>
+                    <span class="font-mono text-violet-300">86%</span>
+                  </div>
+                  <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden p-0.5">
+                    <div class="xp-bar-fill h-full rounded-full" data-width="86%" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <!-- Stat 5 -->
+                <div>
+                  <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
+                    <span class="text-white">Creative Direction &amp; Client Delivery (LEXORA)</span>
+                    <span class="font-mono text-cyan-300">94%</span>
+                  </div>
+                  <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden p-0.5">
+                    <div class="xp-bar-fill h-full rounded-full" data-width="94%" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-violet-600/20 via-pink-600/20 to-cyan-600/20 border border-white/10 flex items-center justify-between">
+              <span class="text-xs sm:text-sm text-slate-200 font-medium">Ready to collaborate on web, AI, or startup builds?</span>
+              <a href="#summon" class="text-xs font-mono font-bold text-amber-300 hover:underline whitespace-nowrap ml-3">INITIATE →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED PROJECTS ("FEATURED QUESTS") -->
+    <section id="quests" class="py-20 px-4 sm:px-6 lg:px-8 reveal-section">
+      <div class="max-w-6xl mx-auto">
+        <!-- Section Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400">02 // COMPLETED &amp; ACTIVE MISSIONS</span>
+            <h2 class="font-display font-black text-3xl sm:text-5xl text-white mt-1">
+              Featured <span class="text-anime-gradient">Quests</span>
+            </h2>
+          </div>
+          <p class="text-sm text-slate-400 max-w-md">
+            Click any quest card to inspect architecture details, live links, and tech stacks.
+          </p>
+        </div>
+
+        <!-- 3D Tilt Project Cards Grid -->
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <!-- Cards populated cleanly via JavaScript for modal interactivity -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TECH ARSENAL -->
+    <section id="arsenal" class="py-20 px-4 sm:px-6 lg:px-8 reveal-section">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.25em] text-amber-400">03 // EQUIPPED GEAR &amp; SPELLS</span>
+            <h2 class="font-display font-black text-3xl sm:text-5xl text-white mt-1">
+              Tech <span class="text-anime-gradient">Arsenal</span>
+            </h2>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="flex flex-wrap gap-2" id="arsenalFilters">
+            <button data-filter="all" class="arsenal-tab active px-4 py-2 rounded-xl text-xs font-mono font-bold bg-gradient-to-r from-violet-600 to-pink-600 text-white shadow-lg">
+              ALL_GEAR
+            </button>
+            <button data-filter="ai" class="arsenal-tab px-4 py-2 rounded-xl text-xs font-mono font-bold anime-glass text-slate-300 hover:text-white">
+              AI &amp; DATA
+            </button>
+            <button data-filter="web" class="arsenal-tab px-4 py-2 rounded-xl text-xs font-mono font-bold anime-glass text-slate-300 hover:text-white">
+              WEB &amp; UI
+            </button>
+            <button data-filter="core" class="arsenal-tab px-4 py-2 rounded-xl text-xs font-mono font-bold anime-glass text-slate-300 hover:text-white">
+              CORE &amp; CLOUD
+            </button>
+          </div>
+        </div>
+
+        <!-- Glowing Anime Aura Skill Grid -->
+        <div id="arsenalGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT / SUMMON TERMINAL -->
+    <section id="summon" class="py-20 px-4 sm:px-6 lg:px-8 reveal-section">
+      <div class="max-w-5xl mx-auto">
+        <div class="gradient-border-wrap">
+          <div class="anime-glass rounded-[22px] p-6 sm:p-10 lg:p-12 hud-corners">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <!-- Left Summon Info -->
+              <div class="lg:col-span-5 space-y-6">
+                <div>
+                  <span class="font-mono text-xs uppercase tracking-[0.25em] text-pink-400">04 // TRANSMISSION LINK</span>
+                  <h2 class="font-display font-black text-3xl sm:text-4xl text-white mt-1">
+                    Summon <span class="text-anime-gradient">Hari Haran</span>
+                  </h2>
+                  <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+                    Have an ambitious website for <span class="text-pink-400 font-semibold">LEXORA STUDIOS</span>, an AI prototype, or a hackathon collaboration? Send a direct signal.
+                  </p>
+                </div>
+
+                <!-- Copyable Email Card -->
+                <div class="p-4 rounded-2xl bg-white/5 border border-cyan-400/30 space-y-2">
+                  <div class="text-[11px] font-mono text-cyan-300 uppercase">Direct Studio Comm-Link</div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="studioEmail" class="text-xs sm:text-sm font-mono text-white truncate">lexorastudios.developers@gmail.com</span>
+                    <button
+                      id="copyEmailBtn"
+                      type="button"
+                      class="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-xs font-mono text-cyan-200 whitespace-nowrap transition-all active:scale-95"
+                    >
+                      COPY
+                    </button>
+                  </div>
+                  <p id="copyToast" class="hidden text-xs font-mono text-emerald-400">✓ Copied to clipboard!</p>
+                </div>
+
+                <!-- Social / GitHub Links -->
+                <div class="flex flex-wrap gap-3">
+                  <a
+                    href="https://github.com/rhariharan581-cell"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-xs font-mono font-semibold text-white flex items-center gap-2 transition-all"
+                  >
+                    <svg class="w-4 h-4 text-pink-400" fill="currentColor" viewBox="0 0 24 24">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                    </svg>
+                    <span>github.com/rhariharan581-cell</span>
+                  </a>
+                  <a
+                    href="https://srilakshmitextup.in"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-xs font-mono font-semibold text-amber-300 flex items-center gap-2 transition-all"
+                  >
+                    <span>★ LEXORA Flagship</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Right Interactive Summon Form -->
+              <div class="lg:col-span-7">
+                <form id="summonForm" class="space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="senderName" class="block text-xs font-mono text-slate-300 mb-1.5">YOUR_NAME</label>
+                      <input
+                        id="senderName"
+                        type="text"
+                        required
+                        placeholder="e.g. Akira Tanaka"
+                        class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-pink-500 focus:outline-none text-sm text-white placeholder-slate-500 transition-colors"
+                      />
+                    </div>
+                    <div>
+                      <label for="senderEmail" class="block text-xs font-mono text-slate-300 mb-1.5">RETURN_EMAIL</label>
+                      <input
+                        id="senderEmail"
+                        type="email"
+                        required
+                        placeholder="you@domain.com"
+                        class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-500 transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="missionType" class="block text-xs font-mono text-slate-300 mb-1.5">QUEST_CATEGORY</label>
+                    <select
+                      id="missionType"
+                      class="w-full px-4 py-3 rounded-xl bg-[#0d0b24] border border-white/15 focus:border-violet-500 focus:outline-none text-sm text-white transition-colors"
+                    >
+                      <option value="LEXORA Web Project">LEXORA STUDIOS — Website / E-Commerce Build</option>
+                      <option value="AI & ML Solution">AI / Machine Learning Application</option>
+                      <option value="Mobile App">Flutter / Android Mobile App</option>
+                      <option value="Hackathon / Collaboration">Hackathon / Startup Collaboration</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="missionDetails" class="block text-xs font-mono text-slate-300 mb-1.5">TRANSMISSION_MESSAGE</label>
+                    <textarea
+                      id="missionDetails"
+                      rows="3"
+                      required
+                      placeholder="Describe your vision, timeline, or idea..."
+                      class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/15 focus:border-pink-500 focus:outline-none text-sm text-white placeholder-slate-500 transition-colors"
+                    ></textarea>
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="w-full btn-cyber py-4 rounded-xl font-bold text-white text-sm sm:text-base tracking-wide flex items-center justify-center gap-2"
+                  >
+                    <span>TRANSMIT SIGNAL</span>
+                    <span class="font-jp text-xs">送信</span>
+                  </button>
+
+                  <!-- Form Confirmation Banner -->
+                  <div id="formFeedback" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs sm:text-sm font-mono">
+                    ✨ Signal locked &amp; transmitted to Hari Haran R! You can also reach out directly at lexorastudios.developers@gmail.com.
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-white/10 py-8 px-4 text-center">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
+      <div>
+        © 2026 <span class="text-white font-bold">HARI HARAN R</span> • Founded <span class="text-pink-400 font-bold">LEXORA STUDIOS</span>
+      </div>
+      <div class="text-cyan-300/80">
+        Crafted with Three.js &amp; Neo-Tokyo Twilight Gradients
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT QUEST DETAIL MODAL -->
+  <div id="questModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="gradient-border-wrap w-full max-w-2xl animate-pulse-glow" style="animation: none;">
+      <div class="anime-glass rounded-[22px] p-6 sm:p-8 hud-corners relative">
+        <button
+          id="closeModalBtn"
+          type="button"
+          aria-label="Close Quest Details"
+          class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/10 hover:bg-pink-500/30 border border-white/15 flex items-center justify-center text-white font-bold transition-colors"
+        >
+          ✕
+        </button>
+
+        <div id="modalBadge" class="inline-block px-3 py-1 rounded-full bg-pink-500/20 border border-pink-400/40 font-mono text-xs text-pink-300 mb-3">
+          QUEST_RANK: S
+        </div>
+        <h3 id="modalTitle" class="font-display font-black text-2xl sm:text-3xl text-white">Project Title</h3>
+        <p id="modalSubtitle" class="font-mono text-xs text-cyan-300 mt-1">Category</p>
+
+        <p id="modalDescription" class="text-slate-200 text-sm sm:text-base leading-relaxed mt-4">
+          Detailed description goes here.
+        </p>
+
+        <div class="mt-5">
+          <div class="text-xs font-mono text-amber-300 uppercase mb-2">Equipped Tech Stack</div>
+          <div id="modalTags" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div id="modalLinks" class="mt-6 pt-5 border-t border-white/10 flex flex-wrap gap-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SCRIPTS: THREE.JS 3D SCENE + UI CHOREOGRAPHY -->
+  <script>
+    // =========================================================================
+    // 1. DATA REPOSITORY (PROJECTS & TECH ARSENAL)
+    // =========================================================================
+    const PROJECTS_DATA = [
+      {
+        id: 'lexora',
+        rank: 'S-RANK // AGENCY',
+        title: 'LEXORA STUDIOS & Client Web Suite',
+        category: 'Digital Agency • Production Web Apps',
+        gradient: 'from-violet-600 via-pink-500 to-amber-400',
+        summary: 'Founder-led digital web agency engineering modern business, hospitality, and commercial websites with bespoke UI/UX.',
+        details: 'Founded LEXORA STUDIOS to empower businesses with high-speed, responsive web platforms. Delivered flagship commercial deployments including Sri Lakshmi Textup (srilakshmitextup.in), Extreme Builders (extreme-builders.vercel.app), and Repo Cafe (repo-cafe.vercel.app).',
+        tags: ['React', 'HTML5/CSS3', 'JavaScript', 'Tailwind CSS', 'Vercel', 'UI/UX'],
+        links: [
+          { label: 'srilakshmitextup.in ↗', url: 'https://srilakshmitextup.in' },
+          { label: 'extreme-builders ↗', url: 'https://extreme-builders.vercel.app' },
+          { label: 'repo-cafe ↗', url: 'https://repo-cafe.vercel.app' }
+        ]
+      },
+      {
+        id: 'nammagov',
+        rank: 'S-RANK // CIVIC GIS',
+        title: 'NammaGOV',
+        category: 'District E-Governance & GIS Routing',
+        gradient: 'from-cyan-500 via-blue-600 to-violet-600',
+        summary: 'District e-governance GIS grievance portal with spatial mapping and automated department order routing.',
+        details: 'NammaGOV bridges citizens and district administration through interactive GIS mapping, geotagged civic grievance reporting, and automated routing workflows that dispatch orders directly to responsible municipal departments.',
+        tags: ['GIS Mapping', 'Full-Stack Web', 'MySQL', 'JavaScript', 'Automated Routing'],
+        links: [
+          { label: 'GitHub Profile ↗', url: 'https://github.com/rhariharan581-cell' }
+        ]
+      },
+      {
+        id: 'diagnos',
+        rank: 'S-RANK // AI SUMMIT',
+        title: 'DIAGNOS (Leaf Disease AI)',
+        category: 'AI Plant Pathology • GENESIS 2026',
+        gradient: 'from-emerald-400 via-cyan-500 to-indigo-600',
+        summary: 'AI-powered plant leaf disease diagnosis web app showcased at GENESIS NextGen Startup Summit 2026.',
+        details: 'Built to help farmers and agronomists detect crop diseases early from leaf imagery. Showcased live at the GENESIS NextGen Startup Summit 2026, providing instant disease classification, severity insights, and actionable treatment guidance.',
+        tags: ['Python', 'Machine Learning', 'Computer Vision', 'Streamlit', 'Web App'],
+        links: [
+          { label: 'GitHub Profile ↗', url: 'https://github.com/rhariharan581-cell' }
+        ]
+      },
+      {
+        id: 'drs',
+        rank: 'A-RANK // EMERGENCY',
+        title: 'Disaster Relief System (DRS)',
+        category: 'Cross-Platform Flutter & SMS Dispatch',
+        gradient: 'from-pink-600 via-rose-500 to-amber-500',
+        summary: 'Cross-platform Flutter emergency response app with role-based dashboards, priority triage, and SMS alerts.',
+        details: 'Designed for rapid disaster coordination: features role-based dashboards for victims, volunteers, and command centers, automated severity prioritization of SOS requests, and real-time SMS alert dispatching.',
+        tags: ['Flutter', 'Dart', 'Role-Based Auth', 'SMS Gateway', 'Real-Time Triage'],
+        links: [
+          { label: 'GitHub Profile ↗', url: 'https://github.com/rhariharan581-cell' }
+        ]
+      },
+      {
+        id: 'healthbot',
+        rank: 'A-RANK // MED-AI',
+        title: 'AI Healthcare Diagnostic Bot',
+        category: 'ML Diagnostic Assistant',
+        gradient: 'from-fuchsia-600 via-purple-600 to-cyan-500',
+        summary: 'Machine learning diagnostic assistant built with Python, Streamlit, scikit-learn, and React/TypeScript.',
+        details: 'Combines predictive ML models trained with scikit-learn, NumPy, and Pandas alongside interactive React/TypeScript and Streamlit interfaces to evaluate symptom patterns and deliver preliminary health insights.',
+        tags: ['Python', 'scikit-learn', 'Streamlit', 'React', 'TypeScript', 'Pandas'],
+        links: [
+          { label: 'GitHub Profile ↗', url: 'https://github.com/rhariharan581-cell' }
+        ]
+      },
+      {
+        id: 'aquasmart',
+        rank: 'A-RANK // MOBILE',
+        title: 'AquaSmart',
+        category: 'Smart Android Monitoring App',
+        gradient: 'from-cyan-400 via-teal-500 to-emerald-500',
+        summary: 'Smart Android mobile application built and packaged for real-time water & resource monitoring.',
+        details: 'End-to-end Android mobile solution engineered for intuitive real-time telemetry tracking, threshold notifications, and clean mobile-first resource management.',
+        tags: ['Android', 'Mobile UI', 'Real-Time Telemetry', 'Java / Flutter'],
+        links: [
+          { label: 'GitHub Profile ↗', url: 'https://github.com/rhariharan581-cell' }
+        ]
+      }
+    ];
+
+    const ARSENAL_DATA = [
+      { name: 'Python', sub: 'Core & Scripting', cat: 'ai', glow: 'from-amber-400 to-cyan-400', jp: 'パイソン' },
+      { name: 'Flask', sub: 'REST APIs & Backend', cat: 'ai', glow: 'from-violet-500 to-pink-500', jp: 'フラスク' },
+      { name: 'Streamlit', sub: 'AI Data Apps', cat: 'ai', glow: 'from-pink-500 to-rose-400', jp: 'AIアプリ' },
+      { name: 'scikit-learn', sub: 'ML Modeling', cat: 'ai', glow: 'from-amber-500 to-orange-400', jp: '機械学習' },
+      { name: 'NumPy & Pandas', sub: 'Data Engineering', cat: 'ai', glow: 'from-cyan-400 to-indigo-500', jp: 'データ分析' },
+      { name: 'React', sub: 'Interactive UI', cat: 'web', glow: 'from-cyan-400 to-blue-500', jp: 'リアクト' },
+      { name: 'TypeScript', sub: 'Type-Safe Systems', cat: 'web', glow: 'from-blue-500 to-violet-500', jp: '型安全' },
+      { name: 'JavaScript', sub: 'ES6+ & WebGL', cat: 'web', glow: 'from-amber-300 to-pink-500', jp: '動的ウェブ' },
+      { name: 'HTML5 & CSS3', sub: 'Responsive Craft', cat: 'web', glow: 'from-pink-500 to-amber-400', jp: 'デザイン' },
+      { name: 'Flutter', sub: 'Android & iOS Apps', cat: 'core', glow: 'from-cyan-300 to-sky-500', jp: 'モバイル' },
+      { name: 'Java', sub: 'OOP & Enterprise', cat: 'core', glow: 'from-rose-500 to-amber-500', jp: 'ジャバ' },
+      { name: 'C++', sub: 'Algorithms & Speed', cat: 'core', glow: 'from-indigo-500 to-cyan-400', jp: '高速処理' },
+      { name: 'MySQL', sub: 'Relational DB', cat: 'core', glow: 'from-cyan-500 to-teal-400', jp: 'データベース' },
+      { name: 'AWS', sub: 'Cloud Infrastructure', cat: 'core', glow: 'from-amber-400 to-pink-500', jp: 'クラウド' }
+    ];
+
+    // =========================================================================
+    // 2. RENDER PROJECTS & INTERACTIVE 3D TILT + MODAL
+    // =========================================================================
+    const projectsGrid = document.getElementById('projectsGrid');
+    const questModal = document.getElementById('questModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    function renderProjects() {
+      projectsGrid.innerHTML = PROJECTS_DATA.map((proj) => `
+        <article
+          data-quest-id="${proj.id}"
+          class="tilt-card anime-glass rounded-3xl p-6 hud-corners cursor-pointer flex flex-col justify-between group border border-white/15 hover:border-pink-400/50"
+        >
+          <div>
+            <!-- Top Gradient Banner -->
+            <div class="h-2 w-full rounded-full bg-gradient-to-r ${proj.gradient} mb-5 shadow-lg"></div>
+
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] text-cyan-300">
+                ${proj.rank}
+              </span>
+              <span class="text-xs font-mono text-pink-400 group-hover:translate-x-1 transition-transform">
+                INSPECT →
+              </span>
+            </div>
+
+            <h3 class="font-display font-extrabold text-xl text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-pink-300 group-hover:to-cyan-300 transition-all">
+              ${proj.title}
+            </h3>
+            <p class="font-mono text-xs text-amber-300/90 mt-1">${proj.category}</p>
+
+            <p class="text-slate-300 text-sm leading-relaxed mt-3">
+              ${proj.summary}
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap gap-1.5">
+            ${proj.tags.slice(0, 4).map(t => `
+              <span class="px-2.5 py-0.5 rounded-md bg-violet-500/15 border border-violet-400/25 text-[11px] font-mono text-slate-200">
+                ${t}
+              </span>
+            `).join('')}
+          </div>
+        </article>
+      `).join('');
+
+      // Attach 3D Tilt & Click Modal Listeners
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -7;
+          const rotateY = ((x - centerX) / centerX) * 7;
+
+          card.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
+          card.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        });
+
+        card.addEventListener('click', () => {
+          const id = card.getAttribute('data-quest-id');
+          openQuestModal(id);
+        });
+      });
+    }
+
+    function openQuestModal(id) {
+      const proj = PROJECTS_DATA.find((p) => p.id === id);
+      if (!proj) return;
+
+      document.getElementById('modalBadge').textContent = proj.rank;
+      document.getElementById('modalTitle').textContent = proj.title;
+      document.getElementById('modalSubtitle').textContent = proj.category;
+      document.getElementById('modalDescription').textContent = proj.details;
+
+      document.getElementById('modalTags').innerHTML = proj.tags.map(tag => `
+        <span class="px-3 py-1 rounded-xl bg-gradient-to-r from-violet-600/25 to-pink-600/25 border border-pink-400/35 text-xs font-mono text-white">
+          ${tag}
+        </span>
+      `).join('');
+
+      document.getElementById('modalLinks').innerHTML = proj.links.map(link => `
+        <a href="${link.url}" target="_blank" rel="noopener noreferrer" class="btn-cyber px-5 py-2.5 rounded-xl text-xs font-mono font-bold text-white">
+          ${link.label}
+        </a>
+      `).join('');
+
+      questModal.classList.remove('hidden');
+      questModal.classList.add('flex');
+    }
+
+    closeModalBtn.addEventListener('click', () => {
+      questModal.classList.add('hidden');
+      questModal.classList.remove('flex');
+    });
+
+    questModal.addEventListener('click', (e) => {
+      if (e.target === questModal) {
+        questModal.classList.add('hidden');
+        questModal.classList.remove('flex');
+      }
+    });
+
+    // =========================================================================
+    // 3. RENDER TECH ARSENAL WITH CATEGORY FILTER
+    // =========================================================================
+    const arsenalGrid = document.getElementById('arsenalGrid');
+    const arsenalTabs = document.querySelectorAll('.arsenal-tab');
+
+    function renderArsenal(filter = 'all') {
+      const items = filter === 'all' ? ARSENAL_DATA : ARSENAL_DATA.filter((i) => i.cat === filter);
+      arsenalGrid.innerHTML = items.map((skill) => `
+        <div class="group relative rounded-2xl p-[1px] bg-gradient-to-br ${skill.glow} hover:scale-105 transition-transform duration-300 shadow-lg">
+          <div class="h-full w-full rounded-[15px] bg-[#09081b]/95 p-4 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="font-jp text-[10px] text-slate-400 group-hover:text-cyan-300 transition-colors">${skill.jp}</span>
+              <span class="w-2 h-2 rounded-full bg-gradient-to-r ${skill.glow}"></span>
+            </div>
+            <div class="mt-3">
+              <div class="font-display font-extrabold text-base text-white">${skill.name}</div>
+              <div class="font-mono text-[11px] text-slate-400 mt-0.5">${skill.sub}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    arsenalTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        arsenalTabs.forEach((t) => {
+          t.classList.remove('bg-gradient-to-r', 'from-violet-600', 'to-pink-600', 'text-white', 'shadow-lg');
+          t.classList.add('anime-glass', 'text-slate-300');
+        });
+        tab.classList.remove('anime-glass', 'text-slate-300');
+        tab.classList.add('bg-gradient-to-r', 'from-violet-600', 'to-pink-600', 'text-white', 'shadow-lg');
+        renderArsenal(tab.getAttribute('data-filter'));
+      });
+    });
+
+    // =========================================================================
+    // 4. TYPEWRITER, CLIPBOARD, MOBILE MENU & SCROLL REVEAL
+    // =========================================================================
+    const roles = [
+      'Full-Stack Web & AI Systems Architect',
+      'Founder @ LEXORA STUDIOS',
+      'Smart India Hackathon 2026 Team Lead',
+      'Flutter & Machine Learning Builder'
+    ];
+    let roleIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    const typewriterEl = document.getElementById('typewriterRole');
+
+    function tickTypewriter() {
+      const current = roles[roleIdx];
+      if (!isDeleting) {
+        typewriterEl.textContent = current.substring(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === current.length) {
+          isDeleting = true;
+          setTimeout(tickTypewriter, 1800);
+          return;
+        }
+      } else {
+        typewriterEl.textContent = current.substring(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+        }
+      }
+      setTimeout(tickTypewriter, isDeleting ? 35 : 65);
+    }
+
+    // Copy Email using execCommand fallback for universal iFrame/Browser support
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyToast = document.getElementById('copyToast');
+    copyEmailBtn.addEventListener('click', () => {
+      const emailText = 'lexorastudios.developers@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = emailText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      copyToast.classList.remove('hidden');
+      copyEmailBtn.textContent = 'COPIED!';
+      setTimeout(() => {
+        copyToast.classList.add('hidden');
+        copyEmailBtn.textContent = 'COPY';
+      }, 2500);
+    });
+
+    // Summon Form Submission
+    const summonForm = document.getElementById('summonForm');
+    const formFeedback = document.getElementById('formFeedback');
+    summonForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formFeedback.classList.remove('hidden');
+      summonForm.reset();
+      setTimeout(() => {
+        formFeedback.classList.add('hidden');
+      }, 6000);
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Intersection Observer for Reveal & XP Bars
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          if (entry.target.id === 'about') {
+            document.querySelectorAll('.xp-bar-fill').forEach((bar) => {
+              bar.style.width = bar.getAttribute('data-width');
+            });
+          }
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal-section').forEach((sec) => observer.observe(sec));
+
+    // =========================================================================
+    // 5. THREE.JS INTERACTIVE ANIME 3D WORLD
+    //    - Cyber-Torii Gate Frame + Levitating Crystal Core
+    //    - Triple Orbital Neon Energy Rings
+    //    - 320 Drifting Sakura / Cyber Energy Petals
+    //    - Smooth Mouse Parallax + Scroll Depth + Overdrive Mode Toggle
+    // =========================================================================
+    let scene, camera, renderer, cyberGroup, coreCrystal, innerOcta, rings = [], sakuraSystem, starSystem;
+    let mouseX = 0, mouseY = 0, targetX = 0, targetY = 0;
+    let scrollFraction = 0;
+    let overdriveMode = true;
+
+    function initThreeWorld() {
+      const container = document.getElementById('anime-canvas-container');
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x070614, 0.032);
+
+      camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0.4, 11);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      // Lighting: Multi-Stop Anime Neon Palette
+      const ambientLight = new THREE.AmbientLight(0x7c3aed, 1.1);
+      scene.add(ambientLight);
+
+      const pinkLight = new THREE.PointLight(0xec4899, 3.2, 30);
+      pinkLight.position.set(5, 4, 6);
+      scene.add(pinkLight);
+
+      const cyanLight = new THREE.PointLight(0x06b6d4, 3.2, 30);
+      cyanLight.position.set(-5, -3, 6);
+      scene.add(cyanLight);
+
+      const goldLight = new THREE.PointLight(0xf59e0b, 2.2, 25);
+      goldLight.position.set(0, 6, -4);
+      scene.add(goldLight);
+
+      // Main Cyber-Anime Shrine & Crystal Assembly
+      cyberGroup = new THREE.Group();
+      cyberGroup.position.set(2.4, 0.2, 0);
+      scene.add(cyberGroup);
+
+      // Stylized Neon Torii Gate Silhouettes framing the Crystal
+      const toriiMat = new THREE.MeshStandardMaterial({
+        color: 0xec4899,
+        emissive: 0x9d174d,
+        emissiveIntensity: 0.85,
+        roughness: 0.25,
+        metalness: 0.8
+      });
+
+      const cyanAccentMat = new THREE.MeshStandardMaterial({
+        color: 0x06b6d4,
+        emissive: 0x0891b2,
+        emissiveIntensity: 0.9,
+        roughness: 0.2,
+        metalness: 0.85
+      });
+
+      // Left & Right Pillars
+      const pillarGeo = new THREE.CylinderGeometry(0.14, 0.18, 4.6, 16);
+      const leftPillar = new THREE.Mesh(pillarGeo, toriiMat);
+      leftPillar.position.set(-1.75, -0.2, 0);
+      cyberGroup.add(leftPillar);
+
+      const rightPillar = new THREE.Mesh(pillarGeo, toriiMat);
+      rightPillar.position.set(1.75, -0.2, 0);
+      cyberGroup.add(rightPillar);
+
+      // Top Kasagi Beam
+      const topBeamGeo = new THREE.BoxGeometry(4.7, 0.26, 0.36);
+      const topBeam = new THREE.Mesh(topBeamGeo, toriiMat);
+      topBeam.position.set(0, 2.15, 0);
+      cyberGroup.add(topBeam);
+
+      // Secondary Nuki Crossbeam
+      const subBeamGeo = new THREE.BoxGeometry(3.9, 0.16, 0.24);
+      const subBeam = new THREE.Mesh(subBeamGeo, cyanAccentMat);
+      subBeam.position.set(0, 1.45, 0);
+      cyberGroup.add(subBeam);
+
+      // Center Levitating Geometric Crystal Core
+      const crystalGeo = new THREE.IcosahedronGeometry(1.05, 0);
+      const crystalMat = new THREE.MeshStandardMaterial({
+        color: 0x22d3ee,
+        emissive: 0x7c3aed,
+        emissiveIntensity: 0.75,
+        wireframe: true
+      });
+      coreCrystal = new THREE.Mesh(crystalGeo, crystalMat);
+      cyberGroup.add(coreCrystal);
+
+      const innerGeo = new THREE.OctahedronGeometry(0.58, 0);
+      const innerMat = new THREE.MeshStandardMaterial({
+        color: 0xf59e0b,
+        emissive: 0xec4899,
+        emissiveIntensity: 1.0,
+        roughness: 0.15,
+        metalness: 0.9
+      });
+      innerOcta = new THREE.Mesh(innerGeo, innerMat);
+      cyberGroup.add(innerOcta);
+
+      // Orbital Neon Energy Rings
+      const ringConfigs = [
+        { radius: 2.55, tube: 0.025, color: 0x06b6d4, tiltX: 1.15, tiltY: 0.3 },
+        { radius: 3.05, tube: 0.02, color: 0xec4899, tiltX: -0.95, tiltY: 0.5 },
+        { radius: 3.55, tube: 0.018, color: 0xf59e0b, tiltX: 0.45, tiltY: -0.8 }
+      ];
+
+      ringConfigs.forEach((cfg) => {
+        const rGeo = new THREE.TorusGeometry(cfg.radius, cfg.tube, 16, 100);
+        const rMat = new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.78 });
+        const mesh = new THREE.Mesh(rGeo, rMat);
+        mesh.rotation.set(cfg.tiltX, cfg.tiltY, 0);
+        cyberGroup.add(mesh);
+        rings.push(mesh);
+      });
+
+      // Floating Glowing Sakura / Cyber Energy Petals
+      const petalCount = 320;
+      const petalGeo = new THREE.BufferGeometry();
+      const positions = new Float32Array(petalCount * 3);
+      const colors = new Float32Array(petalCount * 3);
+
+      const palette = [
+        new THREE.Color(0xec4899), // Neon Magenta
+        new THREE.Color(0xf472b6), // Sakura Pink
+        new THREE.Color(0x06b6d4), // Cyber Cyan
+        new THREE.Color(0xa855f7), // Electric Violet
+        new THREE.Color(0xfbbf24)  // Sunset Gold
+      ];
+
+      for (let i = 0; i < petalCount; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 26;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 18;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 16;
+
+        const c = palette[Math.floor(Math.random() * palette.length)];
+        colors[i * 3] = c.r;
+        colors[i * 3 + 1] = c.g;
+        colors[i * 3 + 2] = c.b;
+      }
+
+      petalGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      petalGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+      const petalMat = new THREE.PointsMaterial({
+        size: 0.14,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.9,
+        blending: THREE.AdditiveBlending
+      });
+
+      sakuraSystem = new THREE.Points(petalGeo, petalMat);
+      scene.add(sakuraSystem);
+
+      // Deep Space Starfield Backdrop
+      const starGeo = new THREE.BufferGeometry();
+      const starPos = new Float32Array(450 * 3);
+      for (let i = 0; i < 450 * 3; i++) {
+        starPos[i] = (Math.random() - 0.5) * 55;
+      }
+      starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+      const starMat = new THREE.PointsMaterial({ color: 0xc4b5fd, size: 0.06, transparent: true, opacity: 0.65 });
+      starSystem = new THREE.Points(starGeo, starMat);
+      scene.add(starSystem);
+
+      adjustResponsive3DLayout();
+    }
+
+    function adjustResponsive3DLayout() {
+      if (!camera || !renderer || !cyberGroup) return;
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      if (window.innerWidth < 1024) {
+        cyberGroup.position.set(0, 1.3, -2.5);
+        cyberGroup.scale.set(0.75, 0.75, 0.75);
+      } else {
+        cyberGroup.position.set(2.7, 0.1, 0);
+        cyberGroup.scale.set(1, 1, 1);
+      }
+    }
+
+    // Aura Mode Toggle Button
+    const auraToggleBtn = document.getElementById('auraToggleBtn');
+    const auraDot = document.getElementById('auraDot');
+    const auraLabel = document.getElementById('auraLabel');
+    auraToggleBtn.addEventListener('click', () => {
+      overdriveMode = !overdriveMode;
+      if (overdriveMode) {
+        auraDot.className = 'w-2.5 h-2.5 rounded-full bg-pink-500 shadow-[0_0_10px_#ec4899]';
+        auraLabel.textContent = 'SAKURA OVERDRIVE';
+      } else {
+        auraDot.className = 'w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#06b6d4]';
+        auraLabel.textContent = 'ZEN TWILIGHT';
+      }
+    });
+
+    // Mouse & Touch Parallax Listeners
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+      mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+    });
+
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        mouseX = (e.touches[0].clientX / window.innerWidth) * 2 - 1;
+        mouseY = -(e.touches[0].clientY / window.innerHeight) * 2 + 1;
+      }
+    }, { passive: true });
+
+    window.addEventListener('scroll', () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      scrollFraction = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+    }, { passive: true });
+
+    window.addEventListener('resize', adjustResponsive3DLayout);
+
+    // Main Animation Loop
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const elapsed = clock.getElapsedTime();
+      const speedMult = overdriveMode ? 1.0 : 0.38;
+
+      // Smooth Mouse Interpolation
+      targetX += (mouseX - targetX) * 0.05;
+      targetY += (mouseY - targetY) * 0.05;
+
+      if (cyberGroup) {
+        cyberGroup.rotation.y = targetX * 0.45 + Math.sin(elapsed * 0.4) * 0.15;
+        cyberGroup.rotation.x = targetY * 0.25 + scrollFraction * 0.5;
+        cyberGroup.position.y = (window.innerWidth < 1024 ? 1.3 : 0.1) + Math.sin(elapsed * 1.4) * 0.16 - scrollFraction * 1.2;
+      }
+
+      if (coreCrystal && innerOcta) {
+        coreCrystal.rotation.y += 0.012 * speedMult;
+        coreCrystal.rotation.x += 0.007 * speedMult;
+        innerOcta.rotation.y -= 0.022 * speedMult;
+        innerOcta.rotation.z += 0.015 * speedMult;
+      }
+
+      rings.forEach((ring, idx) => {
+        ring.rotation.z += (idx % 2 === 0 ? 0.008 : -0.006) * speedMult;
+        ring.rotation.y += 0.004 * speedMult;
+      });
+
+      // Animate Falling & Swirling Sakura Petals
+      if (sakuraSystem) {
+        const posArr = sakuraSystem.geometry.attributes.position.array;
+        for (let i = 0; i < posArr.length; i += 3) {
+          posArr[i + 1] -= 0.018 * speedMult; // Gentle fall
+          posArr[i] += Math.sin(elapsed + i) * 0.004 * speedMult; // Wind sway
+          if (posArr[i + 1] < -9) {
+            posArr[i + 1] = 9;
+          }
+        }
+        sakuraSystem.geometry.attributes.position.needsUpdate = true;
+        sakuraSystem.rotation.y = targetX * 0.15;
+      }
+
+      if (starSystem) {
+        starSystem.rotation.y = elapsed * 0.015;
+      }
+
+      renderer.render(scene, camera);
+    }
+
+    // Boot Application on Window Load
+    window.onload = function () {
+      renderProjects();
+      renderArsenal('all');
+      tickTypewriter();
+      initThreeWorld();
+      animate();
+    };
+  </script>
+</body>
+</html>
